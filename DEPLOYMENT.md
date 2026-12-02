@@ -20,6 +20,12 @@
 3. Deploy the generated static output from:
    - `astro-site/.vercel/output/`
 
+The install hook applies the checked-in `@mapbox/node-pre-gyp` patch so Vercel's
+file-tracing toolchain can use `tar` 8. Keep npm lifecycle scripts enabled.
+When the upstream toolchain supports a patched `tar` release, remove the
+patch, `patch-package`, the install hook and the scoped override. Run both
+dependency audits and the native archive fixture test when making that change.
+
 ## Contact Form Endpoint
 
 The contact form posts to `/api/contact`.
